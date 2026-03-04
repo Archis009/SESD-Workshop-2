@@ -41,4 +41,36 @@ program
     }
 })
 
+program
+    .command('uppercase <text>')
+    .action((text) => console.log(text.toUpperCase()));
+
+program
+    .command('lowercase <text>')
+    .action((text) => console.log(text.toLowerCase()));
+
+program
+    .command('length <text>')
+    .action((text) => console.log(`Length: ${text.length}`));
+
+program
+    .command('random <min> <max>')
+    .action((min, max) => {
+        const mn = parseInt(min);
+        const mx = parseInt(max);
+        if (mn >= mx) {
+            console.log('Error: min must be less than max');
+        } else {
+            console.log(`Random number: ${Math.floor(Math.random() * (mx - mn + 1)) + mn}`);
+        }
+    });
+
+program
+    .command('reverse <text>')
+    .action((text) => console.log(text.split('').reverse().join('')));
+
+program
+    .command('time')
+    .action(() => console.log(`Current time: ${new Date().toLocaleTimeString()}`));
+
 program.parse();
